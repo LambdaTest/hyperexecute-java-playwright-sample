@@ -19,7 +19,7 @@ env:
   # PAT: ${{ .secrets.testKey }}
   TARGET_OS: linux
 
-cacheKey: '{{ checksum "pom.xml" }}'
+cacheKey: 'linux-{{ checksum "pom.xml" }}'
 cacheDirectories:
   - .m2
 
@@ -34,9 +34,6 @@ pre:
   # Download and install packages in the CACHE_DIR.
   # Skip execution of the tests in the pre step
   - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
-
-post:
-  - cat yaml/linux/junit_hyperexecute_matrix_sample.yaml
 
 mergeArtifacts: true
 
