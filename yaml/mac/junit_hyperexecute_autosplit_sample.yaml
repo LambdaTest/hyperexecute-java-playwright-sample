@@ -22,7 +22,7 @@ env:
   TARGET_OS: MacOS Catalina
 
 # Dependency caching for Mac
-cacheKey: '{{ checksum "pom.xml" }}'
+cacheKey: 'mac-{{ checksum "pom.xml" }}'
 cacheDirectories:
   - .m2
 shell: bash
@@ -33,9 +33,6 @@ pre:
   # Download and install packages in the CACHE_DIR.
   # Skip execution of the tests in the pre step
   - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
-
-post:
-  - cat yaml/mac/junit_hyperexecute_autosplit_sample.yaml
 
 mergeArtifacts: true
 
