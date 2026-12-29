@@ -73,11 +73,13 @@ public class SampleTest2 extends BaseTest {
         super.setTestStatus("passed", "Title matched", page);
       } else {
         super.setTestStatus("failed", "Title not matched", page);
+        org.junit.jupiter.api.Assertions.fail("Title not matched: " + page.title());
       }
       super.closeConnection(driver);
     } catch (Exception e) {
       e.printStackTrace();
       super.setTestStatus("failed", e.getMessage(), page);
+      throw new AssertionError(e);
     }
   }
 }
