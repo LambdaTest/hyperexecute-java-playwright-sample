@@ -21,7 +21,7 @@ env:
   TARGET_OS: Windows 10
 
 # Dependency caching for Windows
-cacheKey: '{{ checksum "pom.xml" }}'
+cacheKey: 'win-{{ checksum "pom.xml" }}'
 cacheDirectories:
   - .m2
 
@@ -29,13 +29,10 @@ cacheDirectories:
 
 pre:
  # install playwright version to be used.
-  - npm install playwright@1.23.0 --save-exact
+  - npm install playwright@1.57.0 --save-exact
   # Download and install packages in the .m2 folder.
   # Skip execution of the tests in the pre step
   - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
-
-post:
-  - cat yaml/win/junit_hyperexecute_autosplit_sample.yaml
 
 mergeArtifacts: true
 
@@ -49,6 +46,6 @@ testDiscovery:
   mode: remote
   command: grep -rl '@ParameterizedTest' src/test/java | awk -F'/' '{print substr($NF, 1, length($NF)-5)}'
 
-testRunnerCommand:  mvn test `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dplatname=win `-Dtest=$test surefire-report:report
+testRunnerCommand:  mvn test `-Dplatname=win `-Dmaven.repo.local=./.m2 `-Dtest=$test surefire-report:report
 
 jobLabel: [playwright-Junit, win, autosplit] 

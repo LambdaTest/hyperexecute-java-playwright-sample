@@ -1,3 +1,5 @@
+import static org.junit.jupiter.api.Assertions.fail;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -11,7 +13,7 @@ public class SampleTest1 extends BaseTest {
   @ParameterizedTest
   @MethodSource("LTCapability#getDefaultTestCapability")
   public void sampleTest1(JsonObject capability) {
-    Driver driver;
+    Driver driver = null;
     Page page = null;
     try {
       driver = super.createConnection(capability);
@@ -73,11 +75,18 @@ public class SampleTest1 extends BaseTest {
         super.setTestStatus("passed", "Title matched", page);
       } else {
         super.setTestStatus("failed", "Title not matched", page);
+        fail("Title not matched: " + page.title());
       }
-      super.closeConnection(driver);
     } catch (Exception e) {
       e.printStackTrace();
-      super.setTestStatus("failed", e.getMessage(), page);
+      if (page != null) {
+        super.setTestStatus("failed", e.getMessage(), page);
+      }
+      throw new AssertionError(e);
+    } finally {
+      if (driver != null) {
+        super.closeConnection(driver);
+      }
     }
   }
 }

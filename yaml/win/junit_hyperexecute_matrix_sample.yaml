@@ -20,7 +20,7 @@ env:
   TARGET_OS: Windows 10
 
 # Dependency caching for Windows
-cacheKey: '{{ checksum "pom.xml" }}'
+cacheKey: 'win-{{ checksum "pom.xml" }}'
 cacheDirectories:
   - .m2
 
@@ -34,9 +34,6 @@ pre:
   # Download and install packages in the .m2 folder.
   # Skip execution of the tests in the pre step
   - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
-
-post:
-  - cat yaml/win/junit_hyperexecute_matrix_sample.yaml
 
 mergeArtifacts: true
 
